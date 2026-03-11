@@ -1,0 +1,38 @@
+import random
+
+print("🎮 Welcome to the Python Quiz Game!")
+name = input("Enter your name: ")
+print(f"\nHello {name}! Let's start the quiz.\n")
+
+# Questions dictionary
+quiz = {
+    "What is the capital of Albania?": "tirana",
+    "What does CPU stand for?": "central processing unit",
+    "Which language is used for web apps?": "javascript",
+    "What is 5 + 7?": "12",
+    "Who created Python?": "guido van rossum"
+}
+
+score = 0
+
+# Shuffle questions
+questions = list(quiz.keys())
+random.shuffle(questions)
+
+for q in questions:
+    answer = input(q + " ").lower()
+    if answer == quiz[q]:
+        print("✅ Correct!\n")
+        score += 1
+    else:
+        print(f"❌ Wrong! Correct answer: {quiz[q]}\n")
+
+print("🏁 Quiz Finished!")
+print(f"Your score: {score}/{len(quiz)}")
+
+if score == len(quiz):
+    print("🔥 Perfect score! You're a genius!")
+elif score >= len(quiz) // 2:
+    print("👍 Good job!")
+else:
+    print("📚 Keep practicing!")
